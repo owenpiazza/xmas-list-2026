@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Owen's Christmas List 🎄</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+<style>
+  :root {
+    --red: #c8102e; --red-dark: #8b0a1f; --green: #0f5132; --green-light: #1e7a4c;
+    --gold: #f2c14e; --cream: #fff8ec; --ink: #1d1d1f;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font: 19px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+    background: radial-gradient(ellipse at top, #134e32 0%, #0b2e1f 55%, #071c13 100%) fixed;
+    min-height: 100vh;
+  }
+  #snow { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 18px 80px; position: relative; z-index: 1; }
+
+  /* lights */
+  .lights { display: flex; justify-content: space-around; padding: 10px 0 0; overflow: hidden; }
+  .lights span {
+    width: 14px; height: 22px; border-radius: 50% 50% 45% 45%; display: inline-block;
+    animation: blink 1.6s infinite; box-shadow: 0 0 14px currentColor; background: currentColor;
+  }
+  .lights span:nth-child(4n+1) { color: #ff3b3b; animation-delay: 0s; }
+  .lights span:nth-child(4n+2) { color: #ffd23b; animation-delay: .4s; }
+  .lights span:nth-child(4n+3) { color: #3bff7a; animation-delay: .8s; }
+  .lights span:nth-child(4n)   { color: #3bb4ff; animation-delay: 1.2s; }
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: .25; box-shadow: none; } }
+
+  header { text-align: center; color: var(--cream); padding: 28px 0 10px; }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif; font-size: clamp(40px, 9vw, 76px);
+    margin: 6px 0; line-height: 1.05; letter-spacing: -1px;
+    text-shadow: 0 4px 0 var(--red-dark), 0 0 30px rgba(242,193,78,.45);
+  }
+  h1 .tree { display: inline-block; animation: wiggle 2.5s ease-in-out infinite; }
+  @keyframes wiggle { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+  .sub { font-size: 20px; opacity: .9; margin: 0 0 22px; }
+
+  .countdown { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin: 10px 0 8px; }
+  .countdown div {
+    background: var(--red); border: 3px solid var(--gold); border-radius: 14px;
+    min-width: 92px; padding: 10px 8px 6px; box-shadow: 0 6px 0 var(--red-dark);
+  }
+  .countdown b { display: block; font-size: 40px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .countdown small { font-size: 14px; text-transform: uppercase; letter-spacing: 1.5px; }
+  .cd-label { color: var(--gold); font-weight: 700; letter-spacing: 1px; margin-top: 10px; }
+
+  .controls { display: flex; justify-content: center; gap: 10px; margin: 20px 0 6px; flex-wrap: wrap; }
+  .pill {
+    font: inherit; font-size: 17px; border: 2px solid var(--gold); background: rgba(0,0,0,.25);
+    color: var(--cream); padding: 10px 18px; border-radius: 999px; cursor: pointer;
+  }
+  .pill:active { transform: scale(.97); }
+
+  /* how-to */
+  .howto {
+    background: var(--cream); border-radius: 18px; padding: 18px 22px; margin: 26px 0;
+    border: 4px dashed var(--red);
+  }
+  .howto h2 { margin: 0 0 6px; font-size: 22px; }
+  .howto ol { margin: 0; padding-left: 24px; }
+
+  /* most wanted */
+  .hero-item {
+    position: relative; background: linear-gradient(135deg, #fffdf6, #ffeccc);
+    border-radius: 22px; padding: 26px; margin: 30px 0; border: 5px solid var(--gold);
+    box-shadow: 0 0 0 6px var(--red), 0 18px 40px rgba(0,0,0,.45);
+    display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: center;
+  }
+  .hero-item .ribbon {
+    position: absolute; top: -18px; left: 50%; transform: translateX(-50%);
+    background: var(--red); color: #fff; font-weight: 800; padding: 6px 22px; border-radius: 999px;
+    border: 3px solid var(--gold); white-space: nowrap; font-size: 18px; letter-spacing: 1px;
+    animation: pulse 1.8s infinite;
+  }
+  @keyframes pulse { 0%,100% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.06); } }
+  .hero-item h2 { font-family: Georgia, serif; font-size: 34px; margin: 0 0 6px; }
+
+  /* grid */
+  .section-title { color: var(--gold); font-family: Georgia, serif; font-size: 30px; text-align: center; margin: 40px 0 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+  .card {
+    background: var(--cream); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column;
+    box-shadow: 0 10px 24px rgba(0,0,0,.35); border-top: 8px solid var(--red);
+    transition: transform .2s;
+  }
+  .card:nth-child(even) { border-top-color: var(--green-light); }
+  .card:hover { transform: translateY(-4px) rotate(-.4deg); }
+  .pic {
+    aspect-ratio: 4/3; background: #fff; display: flex; align-items: center; justify-content: center;
+    font-size: 84px; border-bottom: 1px solid #eee;
+  }
+  .pic img { width: 100%; height: 100%; object-fit: contain; padding: 10px; }
+  .hero-item .pic { border-radius: 16px; border: none; font-size: 120px; }
+  .body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .card h3 { margin: 0; font-size: 22px; line-height: 1.2; }
+  .brand { color: #666; font-size: 16px; margin-top: -4px; }
+  .badges { display: flex; gap: 6px; flex-wrap: wrap; }
+  .badge { font-size: 15px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+  .p1 { background: #ffe1e1; color: var(--red-dark); }
+  .p2 { background: #fff1c9; color: #7a5a00; }
+  .p3 { background: #dff3e7; color: var(--green); }
+  .flex { background: #e6f0ff; color: #1b4b9b; }
+  .price { font-size: 22px; font-weight: 800; color: var(--green); }
+  .spec { background: #fff; border: 2px solid #eee; border-radius: 12px; padding: 8px 12px; font-size: 18px; }
+  .spec b { color: var(--red-dark); }
+  .notes { font-size: 17px; color: #444; }
+  .shop {
+    margin-top: auto; display: block; text-align: center; text-decoration: none;
+    background: var(--red); color: #fff; font-weight: 800; font-size: 21px;
+    padding: 15px; border-radius: 14px; box-shadow: 0 5px 0 var(--red-dark);
+  }
+  .shop:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--red-dark); }
+  .shop.none { background: #888; box-shadow: 0 5px 0 #555; pointer-events: none; }
+
+  /* sizes */
+  .sizes {
+    background: var(--green); color: var(--cream); border: 4px solid var(--gold); border-radius: 18px;
+    padding: 20px; margin: 40px 0 0; text-align: center;
+  }
+  .sizes h2 { margin: 0 0 12px; font-family: Georgia, serif; }
+  .sizes .row { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  .sizes .row div { background: rgba(255,255,255,.12); border-radius: 12px; padding: 10px 18px; min-width: 120px; }
+  .sizes b { display: block; font-size: 30px; color: var(--gold); }
+
+  footer { text-align: center; color: var(--cream); opacity: .75; margin-top: 40px; font-size: 16px; }
+
+  @media (max-width: 640px) {
+    .hero-item { grid-template-columns: 1fr; padding: 30px 18px 20px; }
+    .hero-item h2 { font-size: 28px; }
+    .countdown div { min-width: 74px; }
+    .countdown b { font-size: 32px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="lights" id="lights"></div>
+<div class="wrap">
+  <header>
+    <h1>Owen's Christmas List <span class="tree">🎄</span></h1>
+    <p class="sub">Everything I want, in one place. Tap a button and it takes you right to it.</p>
+    <div class="countdown" id="cd">
+      <div><b id="d">–</b><small>Days</small></div>
+      <div><b id="h">–</b><small>Hours</small></div>
+      <div><b id="m">–</b><small>Min</small></div>
+      <div><b id="s">–</b><small>Sec</small></div>
+    </div>
+    <div class="cd-label" id="cdlabel">UNTIL CHRISTMAS MORNING</div>
+    <div class="controls">
+      <button class="pill" id="music">🔔 Play Jingle Bells</button>
+      <button class="pill" id="snowbtn">❄️ More snow</button>
+    </div>
+  </header>
+
+  <div class="howto">
+    <h2>📋 How this works</h2>
+    <ol>
+      <li>Pick something below. 🔥 means I <b>really</b> want it.</li>
+      <li>Tap the big red <b>Shop this</b> button. It opens the store.</li>
+      <li>Use the size shown on the card. "Your pick!" means any style is great.</li>
+    </ol>
+  </div>
+
+  <div id="hero"></div>
+  <h2 class="section-title">🎁 The Whole List 🎁</h2>
+  <div class="grid" id="grid"></div>
+
+  <div class="sizes">
+    <h2>📏 My Sizes (for freelancing)</h2>
+    <div class="row" id="sizes"></div>
+  </div>
+
+  <footer>Made with ❤️ and way too much effort · Merry Christmas! 🎅</footer>
+</div>
+
+<script src="items.js"></script>
+<script>
+(() => {
+  const ITEMS = window.ITEMS || [], SIZES = window.SIZES || {};
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const PRI = { 1: ["p1", "🔥 Really want"], 2: ["p2", "⭐ Would love"], 3: ["p3", "🎁 Nice to have"] };
+
+  const pic = it => `<div class="pic">${it.image ? `<img src="${esc(it.image)}" alt="${esc(it.name)}" loading="lazy">` : esc(it.emoji || "🎁")}</div>`;
+  const details = it => {
+    const [cls, label] = PRI[it.priority] || PRI[2];
+    const specs = [];
+    if (it.size) specs.push(`Size: <b>${esc(it.size)}</b>`);
+    if (it.color) specs.push(`Color: <b>${esc(it.color)}</b>`);
+    return `
+      <div class="badges"><span class="badge ${cls}">${label}</span>${it.flexible ? `<span class="badge flex">✨ Your pick!</span>` : ""}</div>
+      <h3>${esc(it.name)}</h3>
+      ${it.brand ? `<div class="brand">${esc(it.brand)}</div>` : ""}
+      ${it.price ? `<div class="price">${esc(it.price)}</div>` : ""}
+      ${specs.length ? `<div class="spec">${specs.join("<br>")}</div>` : ""}
+      ${it.notes ? `<div class="notes">${esc(it.notes)}</div>` : ""}
+      ${it.link
+        ? `<a class="shop" href="${esc(it.link)}" target="_blank" rel="noopener">Shop this →</a>`
+        : `<span class="shop none">Any store works!</span>`}`;
+  };
+
+  const sorted = [...ITEMS].sort((a, b) => (a.priority || 2) - (b.priority || 2));
+  const star = ITEMS.find(i => i.mostWanted);
+  if (star) {
+    document.getElementById("hero").innerHTML =
+      `<div class="hero-item"><div class="ribbon">⭐ #1 MOST WANTED ⭐</div>${pic(star)}<div class="body">${details(star)}</div></div>`;
+  }
+  document.getElementById("grid").innerHTML = sorted.filter(i => i !== star)
+    .map(it => `<div class="card">${pic(it)}<div class="body">${details(it)}</div></div>`).join("");
+  document.getElementById("sizes").innerHTML = Object.entries(SIZES)
+    .map(([k, v]) => `<div>${esc(k[0].toUpperCase() + k.slice(1))}<b>${esc(v)}</b></div>`).join("");
+
+  // lights
+  document.getElementById("lights").innerHTML = "<span></span>".repeat(Math.ceil(innerWidth / 44));
+
+  // countdown
+  const pad = n => String(n).padStart(2, "0");
+  function tick() {
+    const now = new Date();
+    let xmas = new Date(now.getFullYear(), 11, 25);
+    if (now.getMonth() === 11 && now.getDate() === 25) {
+      document.getElementById("cd").innerHTML = "<div style='padding:14px 24px'><b>🎅 IT'S CHRISTMAS! 🎅</b></div>";
+      document.getElementById("cdlabel").textContent = "";
+      return;
+    }
+    if (now > xmas) xmas = new Date(now.getFullYear() + 1, 11, 25);
+    const t = Math.floor((xmas - now) / 1000);
+    d.textContent = Math.floor(t / 86400); h.textContent = pad(Math.floor(t % 86400 / 3600));
+    m.textContent = pad(Math.floor(t % 3600 / 60)); s.textContent = pad(t % 60);
+    setTimeout(tick, 1000);
+  }
+  const [d, h, m, s] = ["d", "h", "m", "s"].map(id => document.getElementById(id));
+  tick();
+
+  // snow
+  const cv = document.getElementById("snow"), ctx = cv.getContext("2d");
+  let flakes = [], W, H, density = 1;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function resize() { W = cv.width = innerWidth; H = cv.height = innerHeight; }
+  function make(n) { for (let i = 0; i < n; i++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 3.5, v: .4 + Math.random() * 1.4, w: Math.random() * 6.28 }); }
+  resize(); addEventListener("resize", resize);
+  make(Math.round(W / 9));
+  function loop() {
+    ctx.clearRect(0, 0, W, H); ctx.fillStyle = "rgba(255,255,255,.9)"; ctx.beginPath();
+    for (const f of flakes) {
+      f.y += f.v; f.w += .02; f.x += Math.sin(f.w) * .6;
+      if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
+      ctx.moveTo(f.x, f.y); ctx.arc(f.x, f.y, f.r, 0, 6.28);
+    }
+    ctx.fill(); requestAnimationFrame(loop);
+  }
+  if (!reduce) loop();
+  const snowBtn = document.getElementById("snowbtn");
+  snowBtn.onclick = () => {
+    density = density >= 4 ? 1 : density + 1;
+    flakes = []; make(Math.round(W / 9) * density);
+    snowBtn.textContent = density >= 4 ? "☀️ Calm it down" : "❄️ More snow";
+  };
+
+  // Jingle Bells (public domain) synthesized with Web Audio — no audio file needed
+  const NOTE = { C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.0, A4: 440.0, B4: 493.88, C5: 523.25 };
+  const SONG = [
+    ["E4",1],["E4",1],["E4",2], ["E4",1],["E4",1],["E4",2], ["E4",1],["G4",1],["C4",1.5],["D4",.5],["E4",4],
+    ["F4",1],["F4",1],["F4",1.5],["F4",.5], ["F4",1],["E4",1],["E4",1],["E4",.5],["E4",.5],
+    ["E4",1],["D4",1],["D4",1],["E4",1], ["D4",2],["G4",2],
+    ["E4",1],["E4",1],["E4",2], ["E4",1],["E4",1],["E4",2], ["E4",1],["G4",1],["C4",1.5],["D4",.5],["E4",4],
+    ["F4",1],["F4",1],["F4",1.5],["F4",.5], ["F4",1],["E4",1],["E4",1],["E4",.5],["E4",.5],
+    ["G4",1],["G4",1],["F4",1],["D4",1], ["C4",4],
+  ];
+  let actx = null, playing = false, stopAt = 0, timer = null;
+  const musicBtn = document.getElementById("music");
+  function playSong() {
+    const beat = 0.28; let t = actx.currentTime + 0.05;
+    for (const [n, len] of SONG) {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = "triangle"; o.frequency.value = NOTE[n];
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.25, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + len * beat * 0.95);
+      o.connect(g).connect(actx.destination); o.start(t); o.stop(t + len * beat);
+      t += len * beat;
+    }
+    stopAt = t;
+    timer = setTimeout(() => { if (playing) playSong(); }, (t - actx.currentTime) * 1000 + 600);
+  }
+  musicBtn.onclick = async () => {
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    if (playing) {
+      playing = false; clearTimeout(timer); await actx.suspend();
+      musicBtn.textContent = "🔔 Play Jingle Bells";
+    } else {
+      playing = true; await actx.resume();
+      if (actx.currentTime >= stopAt) playSong(); else timer = setTimeout(() => { if (playing) playSong(); }, (stopAt - actx.currentTime) * 1000 + 600);
+      musicBtn.textContent = "🔕 Stop the music";
+    }
+  };
+})();
+</script>
+</body>
+</html>
